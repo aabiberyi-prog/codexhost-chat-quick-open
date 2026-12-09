@@ -1,0 +1,23 @@
+{
+  "name": "codexhost-chat-quick-open",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "description": "CodexHost extension: click inline file paths, folders, relative filenames, and links in Codex Desktop and CH Web to open, preview, or reveal them locally.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aabiberyi-prog/codexhost-chat-quick-open.git"
+  },
+  "author": "aabiberyi-prog",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/chat-quick-open.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

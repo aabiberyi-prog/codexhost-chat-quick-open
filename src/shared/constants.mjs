@@ -1,0 +1,431 @@
+export const EXTENSION_ID = "chat-quick-open";
+
+export const DEFAULT_SETTINGS = Object.freeze({
+  defaultFileAction: "system",
+  imageClickAction: "lightbox",
+  codeFileEditor: "auto",
+  enableHoverPreview: true,
+  safeExecutableGuard: true,
+  resolveBareFilenames: true,
+  extraSearchRoots: "",
+});
+
+export const ALLOWED_URL_SCHEMES = new Set(["http:", "https:", "mailto:"]);
+
+export const ALLOWED_OPEN_ACTIONS = new Set([
+  "system",
+  "reveal",
+  "quicklook",
+  "editor",
+  "browser",
+]);
+
+export const IMAGE_EXTENSIONS = new Set([
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".gif",
+  ".bmp",
+  ".avif",
+  ".svg",
+  ".heic",
+  ".heif",
+  ".tif",
+  ".tiff",
+  ".ico",
+]);
+
+export const BROWSER_NATIVE_IMAGE_MIME = Object.freeze({
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".bmp": "image/bmp",
+  ".avif": "image/avif",
+  ".ico": "image/x-icon",
+});
+
+export const CODE_EXTENSIONS = new Set([
+  ".md",
+  ".markdown",
+  ".mdx",
+  ".txt",
+  ".log",
+  ".csv",
+  ".tsv",
+  ".json",
+  ".jsonl",
+  ".jsonc",
+  ".yaml",
+  ".yml",
+  ".toml",
+  ".ini",
+  ".conf",
+  ".cfg",
+  ".env",
+  ".xml",
+  ".html",
+  ".htm",
+  ".css",
+  ".scss",
+  ".sass",
+  ".less",
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".jsx",
+  ".ts",
+  ".mts",
+  ".cts",
+  ".tsx",
+  ".py",
+  ".pyi",
+  ".rb",
+  ".php",
+  ".go",
+  ".rs",
+  ".java",
+  ".kt",
+  ".kts",
+  ".swift",
+  ".m",
+  ".mm",
+  ".c",
+  ".cc",
+  ".cpp",
+  ".cxx",
+  ".h",
+  ".hh",
+  ".hpp",
+  ".cs",
+  ".sql",
+  ".graphql",
+  ".gql",
+  ".prisma",
+  ".vue",
+  ".svelte",
+  ".astro",
+  ".dockerfile",
+  ".gitignore",
+  ".gitattributes",
+  ".editorconfig",
+  ".npmrc",
+  ".zshrc",
+  ".bashrc",
+  ".zprofile",
+]);
+
+// macOS directory bundles that LaunchServices executes/activates instead of browsing as a folder
+export const BUNDLE_EXECUTABLE_EXTENSIONS = new Set([
+  ".app",
+  ".appex",
+  ".service",
+  ".scptd",
+  ".pkg",
+  ".mpkg",
+  ".workflow",
+  ".action",
+  ".prefpane",
+  ".saver",
+  ".kext",
+  ".plugin",
+  ".qlgenerator",
+  ".mdimporter",
+  ".xpc",
+  ".osax",
+]);
+
+export const EXECUTABLE_EXTENSIONS = new Set([
+  ...BUNDLE_EXECUTABLE_EXTENSIONS,
+  ".sh",
+  ".bash",
+  ".zsh",
+  ".fish",
+  ".ksh",
+  ".csh",
+  ".command",
+  ".tool",
+  ".terminal",
+  ".term",
+  ".dmg",
+  ".dylib",
+  ".so",
+  ".bundle",
+  ".scpt",
+  ".scptd",
+  ".applescript",
+  ".osa",
+  ".tcl",
+  ".tk",
+  ".jar",
+  ".class",
+  ".jnlp",
+  ".webloc",
+  ".inetloc",
+  ".fileloc",
+  ".url",
+  ".lnk",
+  ".hta",
+  ".reg",
+  ".mobileconfig",
+  ".mobileprovision",
+  ".pem",
+  ".cert",
+  ".crt",
+  ".cer",
+  ".p12",
+  ".pfx",
+  ".exe",
+  ".bat",
+  ".cmd",
+  ".ps1",
+  ".psm1",
+  ".msi",
+  ".msp",
+  ".vbs",
+  ".vbe",
+  ".wsf",
+  ".wsh",
+  ".com",
+  ".scr",
+  ".cpl",
+  ".inf",
+  ".appimage",
+  ".run",
+  ".deb",
+  ".rpm",
+  ".desktop",
+  ".py",
+  ".pyw",
+  ".pyc",
+  ".pyo",
+  ".rb",
+  ".pl",
+  ".php",
+  ".lua",
+]);
+
+export const TEXT_SCRIPT_EXTENSIONS = new Set([
+  ".sh",
+  ".bash",
+  ".zsh",
+  ".fish",
+  ".ksh",
+  ".csh",
+  ".command",
+  ".tool",
+  ".ps1",
+  ".psm1",
+  ".bat",
+  ".cmd",
+  ".applescript",
+  ".tcl",
+  ".py",
+  ".pyw",
+  ".rb",
+  ".pl",
+  ".php",
+  ".lua",
+  ".pem",
+  ".cert",
+  ".crt",
+]);
+
+/**
+ * Passive document/media/data extensions that OS launchers never execute as binaries/scripts
+ * even when an NFS/SMB share exposes 0777 mode bits. Any extension NOT in this set will ALSO
+ * undergo POSIX executable-bit + binary/shebang magic-byte verification.
+ */
+export const SAFE_PASSIVE_EXTENSIONS = new Set([
+  ...IMAGE_EXTENSIONS,
+  ".md",
+  ".markdown",
+  ".mdx",
+  ".txt",
+  ".log",
+  ".csv",
+  ".tsv",
+  ".json",
+  ".jsonl",
+  ".jsonc",
+  ".yaml",
+  ".yml",
+  ".toml",
+  ".ini",
+  ".conf",
+  ".cfg",
+  ".env",
+  ".xml",
+  ".html",
+  ".htm",
+  ".css",
+  ".scss",
+  ".sass",
+  ".less",
+  ".sql",
+  ".graphql",
+  ".gql",
+  ".prisma",
+  ".pdf",
+  ".doc",
+  ".docx",
+  ".xls",
+  ".xlsx",
+  ".ppt",
+  ".pptx",
+  ".key",
+  ".pages",
+  ".numbers",
+  ".rtf",
+  ".epub",
+  ".zip",
+  ".tar",
+  ".gz",
+  ".tgz",
+  ".bz2",
+  ".xz",
+  ".7z",
+  ".rar",
+  ".mp4",
+  ".mov",
+  ".mkv",
+  ".avi",
+  ".webm",
+  ".mp3",
+  ".wav",
+  ".m4a",
+  ".flac",
+  ".ogg",
+  ".psd",
+  ".ai",
+  ".eps",
+  ".sketch",
+  ".fig",
+  ".xd",
+  ".stl",
+  ".3mf",
+  ".step",
+  ".stp",
+  ".obj",
+  ".fbx",
+  ".blend",
+  ".glb",
+  ".gltf",
+  ".sqlite",
+  ".db",
+  ".parquet",
+  ".woff",
+  ".woff2",
+  ".ttf",
+  ".otf",
+  ".patch",
+  ".diff",
+  ".lock",
+  ".plist",
+  ".ts",
+  ".tsx",
+  ".mts",
+  ".cts",
+  ".js",
+  ".jsx",
+  ".mjs",
+  ".cjs",
+  ".go",
+  ".rs",
+  ".java",
+  ".kt",
+  ".kts",
+  ".swift",
+  ".c",
+  ".cc",
+  ".cpp",
+  ".cxx",
+  ".h",
+  ".hh",
+  ".hpp",
+  ".cs",
+  ".vue",
+  ".svelte",
+  ".astro",
+  ".dockerfile",
+  ".gitignore",
+  ".gitattributes",
+  ".editorconfig",
+  ".npmrc",
+]);
+
+export const KNOWN_BARE_EXTENSIONS = new Set([
+  ...IMAGE_EXTENSIONS,
+  ...CODE_EXTENSIONS,
+  ...EXECUTABLE_EXTENSIONS,
+  ...SAFE_PASSIVE_EXTENSIONS,
+]);
+
+export const KNOWN_EXTENSIONLESS_FILENAMES = new Set([
+  "Makefile",
+  "Dockerfile",
+  "Containerfile",
+  "Procfile",
+  "Gemfile",
+  "Rakefile",
+  "Brewfile",
+  "Vagrantfile",
+  "LICENSE",
+  "NOTICE",
+  "README",
+  "CHANGELOG",
+  "AGENTS",
+  "CLAUDE",
+]);
+
+const VALID_FILE_ACTIONS = new Set(["system", "quicklook", "reveal", "editor"]);
+const VALID_IMAGE_ACTIONS = new Set(["lightbox", "quicklook", "system", "reveal"]);
+const VALID_EDITORS = new Set(["auto", "cursor", "vscode", "system"]);
+
+export function normalizeSettings(raw) {
+  const input = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  return {
+    defaultFileAction: VALID_FILE_ACTIONS.has(input.defaultFileAction)
+      ? input.defaultFileAction
+      : DEFAULT_SETTINGS.defaultFileAction,
+    imageClickAction: VALID_IMAGE_ACTIONS.has(input.imageClickAction)
+      ? input.imageClickAction
+      : DEFAULT_SETTINGS.imageClickAction,
+    codeFileEditor: VALID_EDITORS.has(input.codeFileEditor)
+      ? input.codeFileEditor
+      : DEFAULT_SETTINGS.codeFileEditor,
+    enableHoverPreview:
+      typeof input.enableHoverPreview === "boolean"
+        ? input.enableHoverPreview
+        : DEFAULT_SETTINGS.enableHoverPreview,
+    safeExecutableGuard:
+      typeof input.safeExecutableGuard === "boolean"
+        ? input.safeExecutableGuard
+        : DEFAULT_SETTINGS.safeExecutableGuard,
+    resolveBareFilenames:
+      typeof input.resolveBareFilenames === "boolean"
+        ? input.resolveBareFilenames
+        : DEFAULT_SETTINGS.resolveBareFilenames,
+    extraSearchRoots:
+      typeof input.extraSearchRoots === "string"
+        ? input.extraSearchRoots.slice(0, 2048)
+        : DEFAULT_SETTINGS.extraSearchRoots,
+  };
+}
+
+/**
+ * Return lowercased extension including leading dot.
+ * Supports dot-prefixed dotfiles such as `.env`, `.gitignore`, `.zshrc`.
+ */
+export function getLowerExtension(filePath) {
+  if (typeof filePath !== "string" || !filePath) return "";
+  const cleaned = filePath.replace(/[/\\]+$/u, "");
+  const slash = Math.max(cleaned.lastIndexOf("/"), cleaned.lastIndexOf("\\"));
+  const base = slash >= 0 ? cleaned.slice(slash + 1) : cleaned;
+  if (!base || base === "." || base === "..") return "";
+  const dot = base.lastIndexOf(".");
+  if (dot < 0 || dot === base.length - 1) return "";
+  return base.slice(dot).toLowerCase();
+}

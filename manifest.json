@@ -1,0 +1,150 @@
+{
+  "manifestVersion": 2,
+  "id": "chat-quick-open",
+  "name": {
+    "en": "Chat Quick Open",
+    "zh-CN": "会话文件直开"
+  },
+  "version": "1.0.3",
+  "description": {
+    "en": "Click inline file paths, folders, relative filenames, and links in Codex Desktop and CH Web to open, preview, or reveal them locally.",
+    "zh-CN": "在 Codex Desktop 与 CH Web 会话中直接点击行内文件路径、文件夹、相对文件名和链接，支持本地打开、大图灯箱预览、Quick Look 与 Finder 定位。"
+  },
+  "details": {
+    "en": "Makes inline file paths, directories, tilde paths, relative paths, bare filenames, and URLs in conversations clickable across Codex Desktop and CH Web.\n\n- **Context-aware resolution**: Resolves relative paths and bare filenames using preceding path anchors in the conversation, their immediate parent directories, overlapping folder segments, and the active Thread's working directory — verified via local `fs.stat` so colors like `#FFFFFF` and code snippets stay untouched.\n- **Built-in image lightbox**: Click any image path to open an in-window lightbox and flip through images in that message with `←` / `→` (scaled preview thumbnails are cached temporarily inside the extension's private data directory on macOS and cleaned up on unload).\n- **Quick actions & shortcuts**: `⌘+Click` (Ctrl on Windows/Linux) reveals in Finder/File Manager, `⌥+Click` opens macOS Quick Look, and right-click opens a full action menu.\n- **Security & privacy boundaries**: Runs locally with zero external network requests, does not intercept provider APIs or read account credentials, fails closed on remote SSH or unknown sessions, opens URLs in the client browser and disables local host file launching on non-loopback CH Web clients (browser-side UX guard), and guards scripts, executable binaries, symlinks-to-executables, and macOS `.app`/`.pkg`/`.service` bundles against accidental execution.",
+    "zh-CN": "将 Codex Desktop 与 CH Web 会话中的绝对路径、目录、`~/` 路径、相对路径、纯文件名和链接变为可直接点击打开的入口。\n\n- **上下文锚点解析**：按消息前文路径锚点、锚点上一级目录、重叠目录段和会话工作目录逐层探测，并通过本机真实 `fs.stat` 校验存在性，不误伤 `#FFFFFF` 颜色值或普通代码片段。\n- **对话内图片灯箱**：点击图片路径即可在当前窗口预览大图，并用 `←` / `→` 按页面顺序翻看同条消息里的所有图片（macOS 大图缩略缓存保存在扩展私有数据目录并在停用时自动清理）。\n- **快捷操作与右键菜单**：`⌘ + 点击`（Win/Linux 为 `Ctrl`）在 Finder 中定位，`⌥ + 点击` 触发 macOS 快速查看（Quick Look），右键呼出完整菜单与复制路径。\n- **本地安全与隐私边界**：插件本身零外部网络请求、不劫持官方接口也不读取账号凭据（不在 CodexHost 之外引入额外账号风险）；远端 SSH 或未知会话默认关闭本地文件解析；非本机浏览器访问 CH Web 时链接在浏览器本端打开，本地文件触发仅保留预览与复制（前端防误触保护）；对脚本、可执行二进制、指向可执行文件的符号链接以及 `.app`/`.pkg`/`.service` 目录包启用防误触保护。"
+  },
+  "author": "aabiberyi-prog",
+  "repository": "https://github.com/aabiberyi-prog/codexhost-chat-quick-open",
+  "icon": "assets/icon.png",
+  "categories": ["tools", "workflow"],
+  "settingsSchema": [
+    {
+      "key": "imageClickAction",
+      "type": "select",
+      "label": {
+        "en": "Image click action",
+        "zh-CN": "图片点击行为"
+      },
+      "description": {
+        "en": "Action when left-clicking an image path in a conversation.",
+        "zh-CN": "左键点击会话中图片路径时的默认行为。"
+      },
+      "options": [
+        { "value": "lightbox", "label": { "en": "In-window lightbox gallery", "zh-CN": "对话内灯箱预览（支持左右翻页）" } },
+        { "value": "quicklook", "label": { "en": "macOS Quick Look", "zh-CN": "macOS 快速查看 (Quick Look)" } },
+        { "value": "system", "label": { "en": "System default app", "zh-CN": "系统默认应用打开" } },
+        { "value": "reveal", "label": { "en": "Reveal in Finder", "zh-CN": "在 Finder 中显示" } }
+      ],
+      "default": "lightbox"
+    },
+    {
+      "key": "defaultFileAction",
+      "type": "select",
+      "label": {
+        "en": "Default file click action",
+        "zh-CN": "普通文件点击行为"
+      },
+      "description": {
+        "en": "Action when left-clicking non-image file paths.",
+        "zh-CN": "左键点击非图片文件路径时的默认行为。"
+      },
+      "options": [
+        { "value": "system", "label": { "en": "System default app", "zh-CN": "系统默认应用打开" } },
+        { "value": "editor", "label": { "en": "Open in editor", "zh-CN": "在代码编辑器中打开" } },
+        { "value": "quicklook", "label": { "en": "macOS Quick Look", "zh-CN": "macOS 快速查看 (Quick Look)" } },
+        { "value": "reveal", "label": { "en": "Reveal in Finder", "zh-CN": "在 Finder 中显示" } }
+      ],
+      "default": "system"
+    },
+    {
+      "key": "codeFileEditor",
+      "type": "select",
+      "label": {
+        "en": "Editor for code & text files",
+        "zh-CN": "代码与文本文件编辑器"
+      },
+      "description": {
+        "en": "Choose which editor opens code, Markdown, JSON, and CSV files (supports line numbers).",
+        "zh-CN": "选择打开代码、Markdown、JSON、CSV 文件的编辑器（支持行号跳转）。"
+      },
+      "options": [
+        { "value": "auto", "label": { "en": "Auto-detect (Cursor / VS Code)", "zh-CN": "自动检测（Cursor / VS Code）" } },
+        { "value": "cursor", "label": { "en": "Cursor", "zh-CN": "Cursor" } },
+        { "value": "vscode", "label": { "en": "VS Code", "zh-CN": "VS Code" } },
+        { "value": "system", "label": { "en": "Always use system default", "zh-CN": "始终使用系统默认应用" } }
+      ],
+      "default": "auto"
+    },
+    {
+      "key": "enableHoverPreview",
+      "type": "boolean",
+      "label": {
+        "en": "Image hover thumbnail preview",
+        "zh-CN": "图片悬停缩略图预览"
+      },
+      "description": {
+        "en": "Show a compact thumbnail card when hovering over an image path.",
+        "zh-CN": "鼠标悬停在图片路径上时显示轻量缩略图卡片。"
+      },
+      "default": true
+    },
+    {
+      "key": "safeExecutableGuard",
+      "type": "boolean",
+      "label": {
+        "en": "Guard executable files on click",
+        "zh-CN": "可执行文件防误触保护"
+      },
+      "description": {
+        "en": "Reveal or open scripts, symlinks-to-executables, and .app/.pkg/.dmg bundles in editor/Finder instead of executing them.",
+        "zh-CN": "点击脚本、指向可执行文件的符号链接以及 .app/.pkg/.dmg/.exe 等可执行目标时，仅定位或用编辑器查看，不直接运行。"
+      },
+      "default": true
+    },
+    {
+      "key": "resolveBareFilenames",
+      "type": "boolean",
+      "label": {
+        "en": "Resolve bare filenames (e.g. WB01.jpg, SKILL.md)",
+        "zh-CN": "解析纯文件名（如 WB01.jpg、SKILL.md）"
+      },
+      "description": {
+        "en": "Resolve filenames without slashes against path anchors in the message and active workspace.",
+        "zh-CN": "结合消息中的目录锚点与当前工作目录，解析不含斜杠的纯文件名。"
+      },
+      "default": true
+    },
+    {
+      "key": "extraSearchRoots",
+      "type": "string",
+      "label": {
+        "en": "Extra fallback directories",
+        "zh-CN": "额外兜底搜索目录"
+      },
+      "description": {
+        "en": "Optional comma-separated absolute or ~/ directories checked if message anchors and cwd do not match.",
+        "zh-CN": "可选，逗号分隔的绝对路径或 ~/ 目录；当前文锚点与会话工作目录均未命中时兜底探测。"
+      },
+      "placeholder": {
+        "en": "~/Projects, ~/Documents",
+        "zh-CN": "例如：~/Projects, ~/Documents"
+      },
+      "default": ""
+    }
+  ],
+  "desktop": {
+    "apiVersion": 1,
+    "script": "desktop.js",
+    "style": "desktop.css"
+  },
+  "web": {
+    "apiVersion": 1,
+    "entry": "web/index.mjs",
+    "style": "web/style.css"
+  },
+  "backend": {
+    "apiVersion": 1,
+    "entry": "backend/index.mjs"
+  }
+}
