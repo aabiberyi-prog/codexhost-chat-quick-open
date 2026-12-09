@@ -230,6 +230,14 @@ async function build() {
     await cp(sourceIconPath, path.join(stagingDist, "assets/icon.png"));
     await cp(path.join(projectRoot, "manifest.json"), path.join(stagingDist, "manifest.json"));
 
+    const screenshotPaths = Array.isArray(manifest.screenshots) ? manifest.screenshots : [];
+    for (const relShot of screenshotPaths) {
+      const srcShot = path.join(projectRoot, relShot);
+      const dstShot = path.join(stagingDist, relShot);
+      await mkdir(path.dirname(dstShot), { recursive: true });
+      await cp(srcShot, dstShot);
+    }
+
     // 6. Build clean reproducible .zip in staging first
     const packageFiles = [
       "manifest.json",
@@ -239,6 +247,7 @@ async function build() {
       "web/style.css",
       "backend/index.mjs",
       "assets/icon.png",
+      ...screenshotPaths,
     ];
     await createCleanZip(stagingDist, stagingZip, packageFiles);
 

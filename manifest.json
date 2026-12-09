@@ -5,7 +5,7 @@
     "en": "Chat Quick Open",
     "zh-CN": "会话文件直开"
   },
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": {
     "en": "Click inline file paths, folders, relative filenames, and links in Codex Desktop and CH Web to open, preview, or reveal them locally.",
     "zh-CN": "在 Codex Desktop 与 CH Web 会话中直接点击行内文件路径、文件夹、相对文件名和链接，支持本地打开、大图灯箱预览、Quick Look 与 Finder 定位。"
@@ -17,6 +17,11 @@
   "author": "aabiberyi-prog",
   "repository": "https://github.com/aabiberyi-prog/codexhost-chat-quick-open",
   "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-hover.png",
+    "assets/screenshot-lightbox.png",
+    "assets/screenshot-menu.png"
+  ],
   "categories": ["tools", "workflow"],
   "settingsSchema": [
     {

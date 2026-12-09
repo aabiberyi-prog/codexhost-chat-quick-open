@@ -480,7 +480,7 @@ test("Codex Desktop webview.asar DOM contract check", async () => {
   assert.ok(content.includes("data-prompt-link-href"), "Expected data-prompt-link-href in webview.asar");
 });
 
-test("CodexHost real runtime contract: v1.0.3 ZIP install, discovery, asset policy, and strict backend execution", async (t) => {
+test("CodexHost real runtime contract: ZIP install, discovery, icon/screenshots, asset policy, and strict backend execution", async (t) => {
   if (!codexHostRepo) {
     t.skip("Set CODEXHOST_REPO to run CodexHost runtime contract integration tests");
     return;
@@ -505,7 +505,7 @@ test("CodexHost real runtime contract: v1.0.3 ZIP install, discovery, asset poli
   const manifestRaw = JSON.parse(await readFile(path.join(distDir, "manifest.json"), "utf8"));
   const parsed = parseHostExtensionManifest(manifestRaw);
   assert.equal(parsed.state, "valid", parsed.state === "valid" ? "" : parsed.error);
-  assert.equal(parsed.manifest.version, "1.0.3");
+  assert.equal(parsed.manifest.version, manifestForTests.version);
 
   const tmpHostDataDir = await mkdtemp(path.join(os.tmpdir(), "cqo-host-install-"));
   try {
@@ -516,11 +516,15 @@ test("CodexHost real runtime contract: v1.0.3 ZIP install, discovery, asset poli
     });
     assert.equal(installed.id, "chat-quick-open");
 
-    const discovery = await discoverHostExtensions(tmpHostDataDir, { includeIcon: true });
+    const discovery = await discoverHostExtensions(tmpHostDataDir, {
+      includeIcon: true,
+      includeScreenshots: true,
+    });
     assert.deepEqual(discovery.diagnostics, []);
     const found = discovery.extensions.find((ext) => ext.id === "chat-quick-open");
     assert.ok(found && found.state === "valid");
     assert.ok(found.iconDataUrl?.startsWith("data:image/png;base64,"));
+    assert.equal(found.screenshotDataUrls?.length, 3);
 
     await assert.rejects(() =>
       readHostExtensionAsset({
@@ -830,7 +834,7 @@ test("Real Codex Desktop DOM integration: inline-code, file-reference chip, zero
 
     // Must resolve visible active thread via zero-rect portal inside visible composer (never hidden-thread!)
     assert.equal(batchCalls[0]?.threadId, "thread-active");
-    assert.equal(dom.window.__cqoDiag?.version, "1.0.3");
+    assert.equal(dom.window.__cqoDiag?.version, manifestForTests.version);
     const hiddenSpan = dom.window.document.querySelector('[data-turn-key="hidden-turn"] span');
     assert.equal(hiddenSpan.hasAttribute("data-cx-chat-quick-open-link"), false);
 

@@ -6,6 +6,12 @@ Make inline file paths, folders, `~/` paths, relative paths, bare filenames, and
 
 ---
 
+## 效果预览 / Preview
+
+| 行内直开与悬停缩略图（Light） | 对话内图片灯箱画廊（Lightbox） | 深色模式右键菜单与安全盾牌（Dark） |
+| :---: | :---: | :---: |
+| ![Inline path links and hover preview](./assets/screenshot-hover.png) | ![In-window image lightbox gallery](./assets/screenshot-lightbox.png) | ![Dark mode context menu and executable guard](./assets/screenshot-menu.png) |
+
 ## 核心功能 / Features
 
 - **上下文锚点解析（Context-aware path resolution）**：结合前文路径锚点、锚点父目录、重叠目录段、当前 Thread 工作目录与可选兜底目录逐层探测，并通过本机真实 `fs.stat` 校验存在性，不会误伤 `#FFFFFF` 颜色值、版本号或普通代码片段。

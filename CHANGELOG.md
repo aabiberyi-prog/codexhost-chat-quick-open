@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Added 3 marketplace showcase screenshots (`1920×1200`, `16:10`) demonstrating inline path links with hover image thumbnails, the built-in in-window lightbox gallery, and the dark-mode context menu with executable guard badges.
+- Updated `scripts/build.mjs` to bundle all `manifest.screenshots` assets cleanly into the release ZIP archive.
+
 ## 1.0.3
 
 - **Hover tooltip cleanup**: Prevented `hovering` tooltip suppression flag from sticking when a hovered target detaches within 220ms, pointer moves directly onto unmarked text, or `pointercancel` / `focusin` fires.

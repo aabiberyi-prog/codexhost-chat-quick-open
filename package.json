@@ -1,6 +1,6 @@
 {
   "name": "codexhost-chat-quick-open",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "description": "CodexHost extension: click inline file paths, folders, relative filenames, and links in Codex Desktop and CH Web to open, preview, or reveal them locally.",
